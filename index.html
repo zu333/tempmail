@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gulberg AI Temp Mail - Free Disposable Temporary Email</title>
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 45%),
+                        radial-gradient(circle at bottom left, rgba(236, 72, 153, 0.12), transparent 45%),
+                        #0b0f19;
+            color: #f1f5f9;
+        }
+        /* Custom styled scrollbars */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+    </style>
+</head>
+<body class="min-h-full flex flex-col justify-between py-6 px-4">
+
+    <!-- Top Container -->
+    <div class="w-full max-w-4xl mx-auto flex-1 flex flex-col gap-6">
+        
+        <!-- Header Section -->
+        <header class="flex flex-col sm:flex-row items-center justify-between gap-4 py-4 px-6 rounded-2xl bg-white/[0.03] border border-white/5 backdrop-blur-md">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-xl shadow-lg shadow-violet-500/20">
+                    <i data-lucide="mail-open" class="w-6 h-6 text-white animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight bg-gradient-to-r from-white via-slate-100 to-violet-300 bg-clip-text text-transparent">
+                        Gulberg AI Temp Mail
+                    </h1>
+                    <p class="text-xs text-slate-400 font-medium">Free, Secure & Disposable Inbox</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] text-emerald-400 font-semibold tracking-wide">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>SYSTEM ONLINE</span>
+            </div>
+        </header>
+
+        <!-- Monetization: Top Ad Banner Placeholder -->
+        <div class="w-full overflow-hidden" id="ad-banner-top">
+            <!-- Insert Ad Banner Code Here -->
+            <div class="relative flex flex-col items-center justify-center py-4 px-6 rounded-xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-all text-center">
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold bg-violet-500/15 text-violet-300 border border-violet-500/20 uppercase tracking-widest mb-1">
+                    Advertisement
+                </span>
+                <p class="text-[11px] text-slate-500">Insert your leaderboard ad banner script here (e.g. 728x90, AdSense, Adsterra)</p>
+            </div>
+        </div>
+
+        <!-- Main Temp Mail Interactive Hub -->
+        <main class="w-full rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-xl shadow-2xl overflow-hidden p-6 sm:p-8 flex flex-col gap-6">
+            
+            <!-- Email display block -->
+            <div class="space-y-3">
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-widest">
+                    Your Temporary Email Address
+                </label>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-1 group">
+                        <div class="absolute inset-0 bg-gradient-to-r from-violet-500 to-fuchsia-500 rounded-xl opacity-10 blur-md group-hover:opacity-15 transition-opacity"></div>
+                        <input 
+                            type="text" 
+                            id="email-display" 
+                            value="Generating..." 
+                            readonly 
+                            class="relative w-full px-4 py-3.5 bg-slate-950/70 border border-white/10 rounded-xl text-white font-mono text-sm sm:text-base focus:outline-none tracking-wide select-all"
+                        >
+                        <!-- Copy tooltip alert indicator -->
+                        <div id="copy-toast" class="absolute right-4 top-1/2 -translate-y-1/2 bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded shadow-lg opacity-0 pointer-events-none transition-all scale-95">
+                            Copied!
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2.5 shrink-0">
+                        <!-- Copy button -->
+                        <button 
+                            id="copy-btn" 
+                            onclick="copyEmailToClipboard()"
+                            class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm transition-all shadow-md active:scale-95 cursor-pointer"
+                        >
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>Copy</span>
+                        </button>
+                        
+                        <!-- Change button -->
+                        <button 
+                            id="change-btn" 
+                            onclick="createNewMailbox()"
+                            class="flex items-center justify-center p-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/5 transition-all hover:text-white active:scale-95 cursor-pointer"
+                            title="Generate another address"
+                        >
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <hr class="border-white/5">
+
+            <!-- Inbox Section (Lists Messages) -->
+            <div id="inbox-section" class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="inbox" class="w-5 h-5 text-violet-400"></i>
+                        <h2 class="text-lg font-bold text-white tracking-tight">Inbox Messages</h2>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-3">
+                        <div class="flex items-center gap-1.5 px-3 py-1 bg-slate-950/40 border border-white/5 rounded-full text-[10px] text-slate-400 font-mono">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span>Auto-checking in <span id="refresh-timer">10</span>s</span>
+                        </div>
+                        <button 
+                            id="refresh-btn" 
+                            onclick="manualRefresh()"
+                            class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-white font-medium border border-white/5 transition-all cursor-pointer"
+                        >
+                            <i data-lucide="refresh-cw" id="refresh-spinner" class="w-3.5 h-3.5"></i>
+                            <span>Refresh</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Inbox List wrapper -->
+                <div id="inbox-card" class="bg-slate-950/45 rounded-2xl border border-white/5 overflow-hidden">
+                    <div id="inbox-messages" class="divide-y divide-white/5 max-h-[360px] overflow-y-auto custom-scrollbar">
+                        <!-- Default placeholder -->
+                        <div class="p-12 text-center flex flex-col items-center justify-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-slate-900 flex items-center justify-center text-slate-500 border border-white/5 animate-pulse">
+                                <i data-lucide="mail" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-sm font-semibold text-white">Your mailbox is empty</h3>
+                            <p class="text-xs text-slate-400 max-w-xs">
+                                Waiting for incoming emails... It auto-refreshes, or you can click "Refresh" anytime.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mail Reader Area (Hidden by default) -->
+            <div id="reader-section" class="hidden space-y-4">
+                <button 
+                    onclick="closeEmailReader()" 
+                    class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white text-xs font-semibold border border-white/5 transition-all cursor-pointer"
+                >
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    <span>Back to Inbox</span>
+                </button>
+
+                <div class="bg-slate-950/60 rounded-2xl border border-white/10 overflow-hidden">
+                    <!-- Meta Info Header -->
+                    <div class="p-5 bg-slate-950/30 border-b border-white/5 space-y-3">
+                        <h3 id="mail-subject" class="text-base sm:text-lg font-bold text-white leading-snug"></h3>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-300">
+                            <div class="space-y-1">
+                                <p><span class="text-slate-500">From:</span> <strong id="mail-sender" class="text-white"></strong></p>
+                                <p><span class="text-slate-500">To:</span> <strong id="mail-recipient" class="text-slate-300"></strong></p>
+                            </div>
+                            <div class="flex items-center gap-1 text-slate-400 font-mono bg-slate-900/40 px-2.5 py-1 rounded-md border border-white/5 self-start sm:self-center">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                                <span id="mail-date"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sandbox safe display area -->
+                    <div id="mail-body-container" class="p-5">
+                        <div id="mail-html-view" class="w-full bg-white rounded-xl overflow-hidden h-[350px] border border-white/10 hidden">
+                            <iframe id="mail-iframe" title="mail-sandbox" sandbox="allow-popups" class="w-full h-full border-0"></iframe>
+                        </div>
+                        <div id="mail-text-view" class="p-4 bg-slate-900 border border-white/5 text-slate-200 text-xs sm:text-sm whitespace-pre-wrap font-mono break-all leading-relaxed rounded-xl overflow-x-auto max-h-[350px]">
+                        </div>
+                    </div>
+
+                    <!-- Attachments container -->
+                    <div id="mail-attachments-card" class="hidden p-5 bg-slate-950/50 border-t border-white/5">
+                        <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2.5">Attachments</h4>
+                        <div id="mail-attachments-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Monetization: Bottom Ad Banner Placeholder -->
+        <div class="w-full overflow-hidden" id="ad-banner-bottom">
+            <!-- Insert Ad Banner Code Here -->
+            <div class="relative flex flex-col items-center justify-center py-4 px-6 rounded-xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-all text-center">
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold bg-violet-500/15 text-violet-300 border border-violet-500/20 uppercase tracking-widest mb-1">
+                    Advertisement
+                </span>
+                <p class="text-[11px] text-slate-500">Insert your responsive bottom ad script here (e.g. AdSense, Native unit)</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-4xl mx-auto mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <div class="flex items-center gap-1.5">
+            <i data-lucide="shield" class="w-4 h-4 text-violet-400"></i>
+            <span>&copy; 2026 <strong>Gulberg AI Temp Mail</strong>. All rights reserved.</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="flex items-center gap-1 text-slate-500 font-mono">
+                API Powered by <strong>1secmail.com</strong>
+            </span>
+        </div>
+    </footer>
+
+    <!-- App Script Logic -->
+    <script>
+        // App state variables
+        let appState = {
+            email: "",
+            token: "",
+            messages: [],
+            countdown: 10,
+            intervalId: null,
+            timerId: null,
+            loading: false
+        };
+
+        // Setup password generation
+        function generatePassword() {
+            return Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+        }
+
+        // Initialize application
+        window.addEventListener('DOMContentLoaded', async () => {
+            lucide.createIcons();
+            
+            // Try to restore saved mailbox session if available
+            const savedEmail = localStorage.getItem('gulberg_temp_email');
+            const savedPass = localStorage.getItem('gulberg_temp_pass');
+            if (savedEmail && savedPass) {
+                const emailInput = document.getElementById('email-display');
+                emailInput.value = "Restoring session...";
+                showLoadingInboxState();
+                try {
+                    const tokenRes = await fetch('https://api.mail.tm/token', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ address: savedEmail, password: savedPass })
+                    });
+                    if (tokenRes.ok) {
+                        const tokenData = await tokenRes.json();
+                        appState.email = savedEmail;
+                        appState.token = tokenData.token;
+                        localStorage.setItem('gulberg_temp_token', tokenData.token);
+                        
+                        emailInput.value = savedEmail;
+                        await fetchIncomingEmails(true);
+                        setupPollingTimers();
+                        return;
+                    }
+                } catch (e) {
+                    console.warn("Could not restore session:", e);
+                }
+            }
+            
+            // Or create a completely fresh one
+            createNewMailbox();
+        });
+
+        // Generate and configure new random temporary mailbox
+        async function createNewMailbox() {
+            clearIntervals();
+            appState.email = "";
+            appState.token = "";
+            appState.messages = [];
+            
+            const emailInput = document.getElementById('email-display');
+            emailInput.value = "Generating safe address...";
+            
+            showLoadingInboxState();
+            closeEmailReader();
+
+            try {
+                // 1. Fetch domains
+                const domRes = await fetch('https://api.mail.tm/domains');
+                if (!domRes.ok) throw new Error("Failed to fetch domains");
+                const domData = await domRes.json();
+                const domains = domData['hydra:member'] || domData;
+                const activeDomains = domains.filter(d => d.isActive !== false && d.domain);
+                if (activeDomains.length === 0) throw new Error("No active domains found");
+                
+                const selectedDomain = activeDomains[0].domain;
+                const randomPart = Math.random().toString(36).substring(2, 10);
+                const address = `mail_${randomPart}@${selectedDomain}`;
+                const password = generatePassword();
+
+                // 2. Register account
+                const createRes = await fetch('https://api.mail.tm/accounts', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ address, password })
+                });
+                if (!createRes.ok) throw new Error("Registration failed");
+
+                // 3. Get token
+                const tokenRes = await fetch('https://api.mail.tm/token', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ address, password })
+                });
+                if (!tokenRes.ok) throw new Error("Token generation failed");
+                const tokenData = await tokenRes.json();
+
+                // Save to appState
+                appState.email = address;
+                appState.token = tokenData.token;
+                
+                // Save to localStorage for persistence
+                localStorage.setItem('gulberg_temp_email', address);
+                localStorage.setItem('gulberg_temp_pass', password);
+                localStorage.setItem('gulberg_temp_token', tokenData.token);
+
+                // Display
+                emailInput.value = address;
+                
+                // Load messages
+                await fetchIncomingEmails(true);
+                setupPollingTimers();
+            } catch (err) {
+                console.error("Mailbox generation failed:", err);
+                emailInput.value = "Error generating address";
+                showErrorInboxState();
+            }
+        }
+
+        // Fetch messages from Mail.tm API
+        async function fetchIncomingEmails(isFirstLoad = false) {
+            if (!appState.token) return;
+            appState.loading = true;
+            
+            const spinner = document.getElementById('refresh-spinner');
+            if (spinner) spinner.classList.add('animate-spin');
+
+            try {
+                const res = await fetch('https://api.mail.tm/messages', {
+                    headers: {
+                        'Authorization': `Bearer ${appState.token}`
+                    }
+                });
+                if (!res.ok) throw new Error("Fetch failed");
+                
+                const data = await res.json();
+                const messages = data['hydra:member'] || data;
+                
+                appState.messages = (messages || []).map(msg => {
+                    let formattedDate = msg.createdAt;
+                    try {
+                        const d = new Date(msg.createdAt);
+                        if (!isNaN(d.getTime())) {
+                            formattedDate = d.toLocaleString();
+                        }
+                    } catch (e) {}
+
+                    return {
+                        id: msg.id,
+                        from: msg.from?.address || msg.from?.name || 'unknown@domain.com',
+                        subject: msg.subject || '(No Subject)',
+                        date: formattedDate
+                    };
+                });
+                
+                renderInboxList();
+            } catch (err) {
+                console.error("Error reading messages:", err);
+                if (isFirstLoad) {
+                    showErrorInboxState();
+                }
+            } finally {
+                appState.loading = false;
+                if (spinner) spinner.classList.remove('animate-spin');
+            }
+        }
+
+        // Render the list of messages in inbox UI card
+        function renderInboxList() {
+            const container = document.getElementById('inbox-messages');
+            if (!container) return;
+            
+            if (appState.messages.length === 0) {
+                container.innerHTML = `
+                    <div class="p-12 text-center flex flex-col items-center justify-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-slate-900 flex items-center justify-center text-slate-500 border border-white/5">
+                            <i data-lucide="mail" class="w-6 h-6 animate-bounce"></i>
+                        </div>
+                        <h3 class="text-sm font-semibold text-white">Your mailbox is empty</h3>
+                        <p class="text-xs text-slate-400 max-w-xs">
+                            Waiting for incoming emails... It auto-refreshes, or you can click "Refresh" anytime.
+                        </p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            let htmlString = "";
+            appState.messages.forEach(msg => {
+                const timeOnly = msg.date.includes(',') ? msg.date.split(',')[1].trim() : msg.date;
+                htmlString += `
+                    <div 
+                        onclick="viewSingleEmail('${msg.id}')" 
+                        class="p-4 sm:p-5 flex items-start justify-between gap-4 hover:bg-white/[0.03] active:bg-white/[0.05] cursor-pointer transition-all group"
+                    >
+                        <div class="flex items-start gap-3.5 min-w-0">
+                            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-violet-500/20 to-fuchsia-500/20 text-violet-400 border border-violet-500/30 flex items-center justify-center shrink-0 group-hover:scale-105 transition-all">
+                                <i data-lucide="user" class="w-4 h-4"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-1 mb-1">
+                                    <h4 class="font-semibold text-white text-xs sm:text-sm truncate pr-2 group-hover:text-violet-300 transition-colors">${msg.from}</h4>
+                                </div>
+                                <p class="text-xs text-slate-300 truncate font-medium">${msg.subject || '(No Subject)'}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <span class="text-[10px] sm:text-xs text-slate-400 font-mono bg-slate-900/60 px-2 py-0.5 rounded border border-white/5">${timeOnly}</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500 group-hover:text-white transition-colors"></i>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = htmlString;
+            lucide.createIcons();
+        }
+
+        // View single full message by fetching body
+        async function viewSingleEmail(id) {
+            if (!appState.token) return;
+            
+            // Hide inbox, show reader
+            document.getElementById('inbox-section').classList.add('hidden');
+            document.getElementById('reader-section').classList.remove('hidden');
+            
+            // Set Loading States inside reader
+            document.getElementById('mail-subject').innerText = "Loading Message...";
+            document.getElementById('mail-sender').innerText = "Loading...";
+            document.getElementById('mail-recipient').innerText = "Loading...";
+            document.getElementById('mail-date').innerText = "--:--:--";
+            
+            const htmlView = document.getElementById('mail-html-view');
+            const textView = document.getElementById('mail-text-view');
+            const attachmentsCard = document.getElementById('mail-attachments-card');
+            
+            htmlView.classList.add('hidden');
+            textView.classList.add('hidden');
+            attachmentsCard.classList.add('hidden');
+            
+            textView.innerText = "Please wait, fetching email content securely...";
+
+            try {
+                const res = await fetch(`https://api.mail.tm/messages/${id}`, {
+                    headers: {
+                        'Authorization': `Bearer ${appState.token}`
+                    }
+                });
+                if (!res.ok) throw new Error("Fetch detail failed");
+                
+                const data = await res.json();
+                
+                // Populate metadata
+                document.getElementById('mail-subject').innerText = data.subject || '(No Subject)';
+                document.getElementById('mail-sender').innerText = data.from?.address || data.from?.name || 'unknown@domain.com';
+                document.getElementById('mail-recipient').innerText = appState.email;
+                
+                let formattedDate = data.createdAt;
+                try {
+                    const d = new Date(data.createdAt);
+                    if (!isNaN(d.getTime())) {
+                        formattedDate = d.toLocaleString();
+                    }
+                } catch (e) {}
+                document.getElementById('mail-date').innerText = formattedDate;
+                
+                // Content Rendering (prefer HTML with fallback to Text)
+                let htmlBody = '';
+                if (Array.isArray(data.html)) {
+                    htmlBody = data.html.join('\n');
+                } else if (typeof data.html === 'string') {
+                    htmlBody = data.html;
+                }
+
+                if (htmlBody) {
+                    htmlView.classList.remove('hidden');
+                    textView.classList.add('hidden');
+                    
+                    const iframe = document.getElementById('mail-iframe');
+                    iframe.srcdoc = `
+                        <!DOCTYPE html>
+                        <html>
+                          <head>
+                            <meta charset="utf-8">
+                            <style>
+                              body {
+                                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                                color: #1e293b;
+                                line-height: 1.5;
+                                padding: 15px;
+                                margin: 0;
+                                background-color: #ffffff;
+                                word-break: break-word;
+                              }
+                              a { color: #6366f1; text-decoration: underline; }
+                              img { max-width: 100%; height: auto; }
+                            </style>
+                          </head>
+                          <body>${htmlBody}</body>
+                        </html>
+                    `;
+                } else {
+                    htmlView.classList.add('hidden');
+                    textView.classList.remove('hidden');
+                    textView.innerText = data.text || '(Empty email body)';
+                }
+                
+                // Attachment rendering
+                if (data.attachments && data.attachments.length > 0) {
+                    attachmentsCard.classList.remove('hidden');
+                    const listContainer = document.getElementById('mail-attachments-list');
+                    listContainer.innerHTML = "";
+                    
+                    data.attachments.forEach(file => {
+                        const downloadPath = file.downloadUrl;
+                        const dlUrl = downloadPath.startsWith('http') ? downloadPath : `https://api.mail.tm${downloadPath}`;
+                        const sizeFormatted = file.size > 1024 * 1024 
+                            ? (file.size / (1024 * 1024)).toFixed(1) + ' MB'
+                            : (file.size / 1024).toFixed(1) + ' KB';
+                            
+                        listContainer.innerHTML += `
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-white/5 hover:border-violet-500/20 transition-all">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <div class="p-2 bg-slate-800 text-slate-300 rounded-lg">
+                                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-semibold text-white truncate pr-2">${file.filename}</p>
+                                        <p class="text-[10px] text-slate-500 font-mono">${sizeFormatted}</p>
+                                    </div>
+                                </div>
+                                <button 
+                                    onclick="downloadMailAttachment('${dlUrl}', '${file.filename.replace(/'/g, "\\'")}')"
+                                    class="p-1.5 bg-white/5 hover:bg-violet-600 text-slate-300 hover:text-white rounded-lg transition-all cursor-pointer"
+                                >
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        `;
+                    });
+                    lucide.createIcons();
+                }
+            } catch (err) {
+                console.error("Error reading full email details:", err);
+                document.getElementById('mail-subject').innerText = "Load Failed";
+                textView.classList.remove('hidden');
+                textView.innerText = "Failed to load the message content. Please go back to the list and try clicking the email again.";
+            }
+        }
+
+        // Go back to the inbox messages table list view
+        function closeEmailReader() {
+            document.getElementById('reader-section').classList.add('hidden');
+            document.getElementById('inbox-section').classList.remove('hidden');
+        }
+
+        // Copy active temporary email to clipboard
+        function copyEmailToClipboard() {
+            const emailText = appState.email;
+            if (!emailText || emailText === "Generating..." || emailText.includes("Error")) return;
+            
+            navigator.clipboard.writeText(emailText).then(() => {
+                const toast = document.getElementById('copy-toast');
+                toast.classList.remove('opacity-0', 'scale-95');
+                toast.classList.add('opacity-100', 'scale-100');
+                
+                setTimeout(() => {
+                    toast.classList.remove('opacity-100', 'scale-100');
+                    toast.classList.add('opacity-0', 'scale-95');
+                }, 1800);
+            }).catch(err => {
+                console.error("Clipboard copy failed:", err);
+                alert("Copied: " + emailText);
+            });
+        }
+
+        // Download attachment securely with Bearer Auth Header
+        async function downloadMailAttachment(url, filename) {
+            try {
+                const res = await fetch(url, {
+                    headers: {
+                        'Authorization': `Bearer ${appState.token}`
+                    }
+                });
+                if (!res.ok) throw new Error("Download failed");
+                const blob = await res.blob();
+                const dlLink = document.createElement('a');
+                dlLink.href = URL.createObjectURL(blob);
+                dlLink.download = filename;
+                document.body.appendChild(dlLink);
+                dlLink.click();
+                document.body.removeChild(dlLink);
+            } catch (err) {
+                console.error("Error downloading attachment:", err);
+                alert("Failed to download attachment.");
+            }
+        }
+
+        // Setup Polling Timers (runs every 10s checks, plus ticks down UI)
+        function setupPollingTimers() {
+            clearIntervals();
+            appState.countdown = 10;
+            updateCountdownUI();
+            
+            // Poll API every 10s
+            appState.intervalId = setInterval(() => {
+                appState.countdown = 10;
+                updateCountdownUI();
+                fetchIncomingEmails();
+            }, 10000);
+            
+            // Visual clock countdown tick
+            appState.timerId = setInterval(() => {
+                appState.countdown--;
+                if (appState.countdown < 0) {
+                    appState.countdown = 10;
+                }
+                updateCountdownUI();
+            }, 1000);
+        }
+
+        function updateCountdownUI() {
+            const counter = document.getElementById('refresh-timer');
+            if (counter) counter.innerText = appState.countdown;
+        }
+
+        function manualRefresh() {
+            if (appState.loading) return;
+            fetchIncomingEmails();
+            setupPollingTimers();
+        }
+
+        function clearIntervals() {
+            if (appState.intervalId) clearInterval(appState.intervalId);
+            if (appState.timerId) clearInterval(appState.timerId);
+        }
+
+        function showLoadingInboxState() {
+            const container = document.getElementById('inbox-messages');
+            if (!container) return;
+            container.innerHTML = `
+                <div class="p-8 space-y-4 animate-pulse">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-slate-800"></div>
+                        <div class="flex-1 space-y-2">
+                            <div class="h-3.5 bg-slate-800 rounded w-1/4"></div>
+                            <div class="h-2.5 bg-slate-800 rounded w-1/2"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-slate-800"></div>
+                        <div class="flex-1 space-y-2">
+                            <div class="h-3.5 bg-slate-800 rounded w-1/3"></div>
+                            <div class="h-2.5 bg-slate-800 rounded w-2/3"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showErrorInboxState() {
+            const container = document.getElementById('inbox-messages');
+            if (!container) return;
+            container.innerHTML = `
+                <div class="p-8 text-center flex flex-col items-center justify-center gap-3">
+                    <i data-lucide="alert-triangle" class="w-8 h-8 text-rose-400"></i>
+                    <h3 class="text-sm font-semibold text-white">Connection Issues</h3>
+                    <p class="text-xs text-slate-400 max-w-xs">
+                        Failed to connect to the email server. The network might be throttling requests, or you may be offline.
+                    </p>
+                    <button onclick="createNewMailbox()" class="mt-2 px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition-all">
+                        Try Again
+                    </button>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
